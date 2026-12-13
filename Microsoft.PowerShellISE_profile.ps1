@@ -1,6 +1,13 @@
 ﻿### PowerShell ISE Profile Refactor
 ### Version 1.03 - Refactored
 
+# Stop PowerShell ISE from calling Oh My Posh on each prompt by restoring the default prompt
+if ($psISE) {
+    function global:prompt {
+        "PS $($executionContext.SessionState.Path.CurrentLocation)$('>' * ($nestedPromptLevel + 1)) "
+    }
+}
+
 Set-ExecutionPolicy Bypass
 Set-Location C:\
 if ($psISE)
